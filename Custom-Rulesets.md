@@ -67,7 +67,7 @@ The player who starts the order on game 1. This is specified by the player index
 
 ### `laterGamesFirstPlayer`
 
-The player who starts the order after game 1. This can be either `WINNER` or `LOSER`, referring to the winner/loser of the previous game.
+The player who starts the order after game 1. This can be either `"WINNER"` or `"LOSER"`, referring to the winner/loser of the previous game.
 
 ### `dsrMode`
 
