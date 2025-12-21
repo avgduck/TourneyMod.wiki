@@ -1,7 +1,7 @@
 # Ruleset Files
 
 Rulesets are specified in `.json` files. A number of default rulesets ship with the mod download, but additional custom rulesets can be added by creating new ruleset files in the Modding Folder. The default location for this folder is `<LLB install location>/ModdingFolder/TourneyMod/rulesets-custom/`.
-The mod automatically loads all default and custom rulesets on startup, displaying a description of each of them in ModMenu.
+The mod automatically loads all default and custom rulesets on startup, displaying a list of them in ModMenu. ModMenu will also show a preview of the currently selected ruleset and all its properties.
 
 To see an example for formatting a ruleset file, see [`rulesets-default/`](https://github.com/avgduck/TourneyMod/tree/master/rulesets-default) in the repository.
 
@@ -11,16 +11,17 @@ Rulesets require the following information:
 
 ### `id`
 
-This is the code by which your ruleset can be selected in the mod's config or in ModMenu. This is case sensitive and should be unique to ensure the mod can find your correct ruleset.
+This is the code by which your ruleset can be selected in the mod's config or in ModMenu. This is case sensitive and is based on the name of your ruleset file (e.g. `all_stages.json` creates ruleset with id `all_stages`).
 
 ### `name`
 
-This is the full name of your ruleset. It is currently only shown in the ruleset descriptions in ModMenu.
+This is the full name of your ruleset. It is currently only shown in the ruleset list/preview in ModMenu.
 
 ## Stages
 
-Stages are specified by their id in the LLB game code. The mod will automatically lay out the stages specified in each list, up to a **maximum of 9 total stages** between both lists. The order in each list will change the order that the stages are displayed on screen. The valid stage ids are:
+Stages are specified by their id in the LLB game code. The mod will automatically lay out the stages specified in each list, separating neutral and counterpick stages into 2 groups. Take care to not include duplicate stage entries. The order in each list will change the order that the stages are displayed on screen. The valid stage ids are:
 
+3D stages:
 * `"OUTSKIRTS"` - Outskirts
 * `"SEWERS"` - The Sewers (Sewers)
 * `"JUNKTOWN"` - Scrap Desert (Desert)
@@ -30,13 +31,15 @@ Stages are specified by their id in the LLB game code. The mod will automaticall
 * `"STADIUM"` - Paradise Field (Stadium)
 * `"STREETS"` - Central Streets (Streets)
 * `"POOL"` - Abandoned Pool (Pool)
-* `"ROOM21"` - Room 21
+* `"ROOM21"` - Room21
+
+2D stages:
 * `"OUTSKIRTS_2D"` - Outskirts (Retro Outskirts)
 * `"POOL_2D"` - Abandoned Pool (Retro Pool)
 * `"SEWERS_2D"` - The Sewers (Retro Sewers)
-* `"ROOM21_2D"` - Room 21 (Retro Room 21)
+* `"ROOM21_2D"` - Room 21 (Retro Room21)
 * `"STREETS_2D"` - City Streets (Retro Streets)
-* `"SUBWAY_2D"` - Hammer Express (Retro Subway)
+* `"SUBWAY_2D"` - Hammer Express (Retro Train)
 * `"FACTORY_2D"` - Workbot Factory (Retro Factory)
 
 ### `stagesNeutral`
@@ -52,6 +55,8 @@ A list of stages that are locked in game 1. These will appear grouped separately
 ### `banAmounts`
 
 A 2D array specifying a list of ban amounts in each game of the set. For each game, the list of ban amounts specifies the amount of bans a player should get before switching to the next player. Once the bans run out, the next player enters pick mode.
+
+*Note: If the array is completely empty, the ruleset will be in forced free pick mode (like with default ruleset `all_stages`).*
 
 Some examples of ban amount lists include:
 
@@ -76,3 +81,14 @@ Whether DSR is used, which prevents players from picking a stage they have previ
 * `"OFF"` - DSR is not used: no restrictions on stage picks
 * `"FULL_SET"` - DSR is used: players can't pick a stage they have won on at all this set
 * `"LAST_WIN"` - DSR is used: players can't pick the last stage they won on
+
+### `randomMode`
+
+Whether a random stage select button should be enabled, and what behavior it should have. Random stage select will always bypass bans, including counterpick and DSR auto-bans. This can be one of the following:
+
+* `"OFF"` - Random stage select disabled: button will not appear
+* `"ANY_3D"` - Random stage select enabled: selects from all 3D stages, disregarding ruleset specified stages
+* `"ANY_2D"` - Random stage select enabled: selects from all 2D stages, disregarding ruleset specified stages
+* `"BOTH"` - Random stage select enabled: 2 separate buttons appear, one with behavior `"ANY_3D"` and one with behavior `"ANY_2D"`
+* `"ANY"` - Random stage select enabled: selects from all 3D *and* 2D stages, disregarding ruleset specified stages
+* `"ANY_LEGAL"` - Random stage select enabled: selects from all specified neutral and counterpick stages
