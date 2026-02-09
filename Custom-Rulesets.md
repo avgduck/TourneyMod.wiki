@@ -66,13 +66,13 @@ Some examples of ban amount lists include:
 
 The ban amount list used corresponds to the current game being played in the set. If the current game number is greater than the number of lists provided, the last ban amount list will be used.
 
-### `game1FirstPlayer`
+### `game1FirstTeam`
 
-The player who starts the order on game 1. This is specified by the player index, so `0` is P1 and `1` is P2.
+The team who starts the order on game 1. This is one of `"RED"`, `"BLUE"`, `"YELLOW"`, or `"GREEN"`.
 
-### `laterGamesFirstPlayer`
+### `laterGamesFirstTeam`
 
-The player who starts the order after game 1. This can be either `"WINNER"` or `"LOSER"`, referring to the winner/loser of the previous game.
+The team who starts the order after game 1. This can be either `"WINNER"` or `"LOSER"`, referring to the winner/loser of the previous game.
 
 ### `dsrMode`
 
@@ -82,7 +82,7 @@ Whether DSR is used, which prevents players from picking a stage they have previ
 * `"FULL_SET"` - DSR is used: players can't pick a stage they have won on at all this set
 * `"LAST_WIN"` - DSR is used: players can't pick the last stage they won on
 
-### `randomMode`
+### `randomStageMode`
 
 Whether a random stage select button should be enabled, and what behavior it should have. Random stage select will always bypass bans, including counterpick and DSR auto-bans. This can be one of the following:
 
@@ -92,3 +92,65 @@ Whether a random stage select button should be enabled, and what behavior it sho
 * `"BOTH"` - Random stage select enabled: 2 separate buttons appear, one with behavior `"ANY_3D"` and one with behavior `"ANY_2D"`
 * `"ANY"` - Random stage select enabled: selects from all 3D *and* 2D stages, disregarding ruleset specified stages
 * `"ANY_LEGAL"` - Random stage select enabled: selects from all specified neutral and counterpick stages
+
+### `winnerCharacterLock`
+
+Whether the winning team of the previous set should be blocked from changing their characters or not. Can be either `true` or `false`.
+
+*Note: If the ruleset is used in crew battle mode, this setting will be forced on.*
+
+## Game Options
+
+Rulesets optionally support setting/locking the game options used for the ruleset by specifying a `gameOptions` object. If one exists, the options menu will be inaccessible in the lobby. This is especially useful for bringing the vanilla "competitive" rules to local doubles mode, which otherwise uses the vanilla "teams" rules by default.
+
+`gameOptions` contains the following required fields:
+
+### `stocks`
+
+The number of stocks each player should have. Must be greater than 0.
+
+### `timeInfinite`
+
+Whether the time limit should be used. If set to infinite, the timer will count up like in training mode.
+
+### `time`
+
+The time to use if not infinite. Must be greater than 0.
+
+### `energy`
+
+How many bars you need to activate special. Must be greater than 0.
+
+### `hpFactor`
+
+How much HP each player should have. This can be one of the following:
+
+* `"OFF"` - HP is not used
+* `"HP_50"` - 50% HP
+* `"HP_75"` - 75% HP
+* `"HP_100"` - 100% HP
+* `"HP_125"` - 125% HP
+* `"HP_150"` - 150% HP
+* `"HP_175"` - 175% HP
+* `"HP_200"` - 200% HP
+
+### `minBallSpeed`
+
+The minimum ball speed. Must be greater than 0.
+
+### `ballType`
+
+The type of ball used. This can be one of the following:
+
+* `"REGULAR"`
+* `"BEACH"`
+* `"BIG"`
+* `"GRAVITY"`
+
+### `powerupSelection`
+
+What powerups should be available during the game. This can be one of the following:
+
+* `""`
+* `""`
+* `""`
