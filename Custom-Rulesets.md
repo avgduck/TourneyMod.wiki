@@ -68,7 +68,7 @@ The ban amount list used corresponds to the current game being played in the set
 
 ### `game1FirstTeam`
 
-The team who starts the order on game 1. This is one of `"RED"`, `"BLUE"`, `"YELLOW"`, or `"GREEN"`.
+The team who starts the order on game 1. This can be either `"RED"` or `"BLUE"`.
 
 ### `laterGamesFirstTeam`
 
@@ -151,6 +151,14 @@ The type of ball used. This can be one of the following:
 
 What powerups should be available during the game. This can be one of the following:
 
-* `""`
-* `""`
-* `""`
+* `"OFF"` - No powerups
+* `"RANDOM_ANGLE"` - Rugby powerup
+* `"PHANTOM"` - Phantom powerup
+* `"SHOCK"` - Remote powerup
+* `"HEAL"` - Heal powerup
+* `"INVISIBLE"` - Invisible powerup
+* `"ULTRA_SHOT"` - Overcharge powerup
+* `"MULTIBALL"` - Multiball powerup
+* `"WARP"` - Warp powerup
+* `"ALL_BUT_HEAL"` - Every powerup except for Heal
+* `"ALL"` - Every powerup including Heal
